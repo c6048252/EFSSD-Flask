@@ -19,13 +19,26 @@ def index():
 @app.route('/about')
 def about():
     # Render HTML with the name in a H1 tag
-    return f"<h1>About Flask!</h1><p>It is easy to create new routes</p>"
+    return render_template('about.html', title="About EFSSD")
 
 # About Name Page
 @app.route('/about/<name>')
 def aboutName(name):
     # Render HTML with the name in a H1 tag
     return f"<h1>About {name}!</h1><p>It is easy to create new routes</p>"
+
+# Register Page
+@app.route('/register/')
+def register():
+    return render_template('register.html', title="Register")
+
+
+# Global variable for site name: Used in templates to display the site name
+siteName = "SHU EFSSD Module"
+# Set the site name in the app context
+@app.context_processor
+def inject_site_name():
+    return dict(siteName=siteName)
 
 
 
